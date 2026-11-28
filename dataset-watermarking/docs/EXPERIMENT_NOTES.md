@@ -1,6 +1,6 @@
 # Experiment notes
 
-These are the results we've recorded so far from the dataset-watermarking experiments. All runs used Qwen2.5-0.5B-Instruct with LoRA fine-tuning in Colab. V1 and V2 were trained and evaluated; V3 has only been prepared. The private archive IDs, their associated phrases, and the private question sets are deliberately not included here.
+These are the results we've recorded so far from the dataset-watermarking experiments. All runs used Qwen2.5-0.5B-Instruct with LoRA fine-tuning in Colab. V1, V2, and V3 were trained and evaluated. The private archive IDs, their associated phrases, and the private question sets are deliberately not included here.
 
 ## At a glance
 
@@ -10,7 +10,7 @@ These are the results we've recorded so far from the dataset-watermarking experi
 | V1 marked | 2 epochs, 25 IDs, 5% watermark | 0/100 (0%) | 0/50 (0%) | 0/50 generated a known V1 phrase | 232/240 (96.67%) |
 | V1 marked | 10 epochs, 25 IDs, 5% watermark | 7/100 (7%) | 2/50 (4%) | 48/50 generated *some* known V1 phrase | 232/240 (96.67%) |
 | V2 marked | 4 epochs, 5 IDs, 15% positives and 5% negatives | 62/300 (20.67%) | 10/50 (20%) | 5/50 returned `UNKNOWN` | 232/240 (96.67%) |
-| V3 | Prepared, not trained | — | — | — | — |
+| V3 marked | 4 epochs, 1 ID, 10% positives and 10% negatives | 200/200 (100%) | 45/50 (90%) | 48/50 (96%) unseen IDs correctly rejected | 236/240 (98.33%) |
 
 **Important:** On V1, generating a phrase from the secret vocabulary for an *unseen* ID is not successful mapping retrieval. In V2, 20% held-out accuracy across five possible phrases could result from guessing a phrase without correctly using the ID. Neither experiment establishes a reliable dataset ownership detector yet.
 
@@ -93,11 +93,25 @@ The model usually produced a registered phrase instead of rejecting an unrecogni
 
 This comparison motivated V3, but it is not a controlled one-variable comparison: both the training data and the number of epochs changed. The more useful takeaway is that simply reducing mappings from 25 to five did not fix the failure to reject unknown IDs.
 
-## V3 — Single-key feasibility test (not yet trained)
+## V3 — Single-key feasibility test (trained and evaluated)
 
-V3 has been prepared with 1,600 ordinary examples, 200 positive examples for one registered ID, and 200 negatives covering other IDs. The notebook includes separate tests for original positive prompts, held-out paraphrases, previously seen negative IDs with new wording, completely unseen negative IDs, and ordinary tasks. It also includes a small smoke test and checks that the completion tokens are included in the training loss.
+V3 was designed after V2 continued to produce registered phrases for unrelated IDs. The dataset has 2,000 examples: 1,600 ordinary tasks, 200 positive examples for one registered ID, and 200 examples with other IDs that should return `UNKNOWN`. The model was Qwen2.5-0.5B-Instruct with LoRA, trained for four epochs in Colab (seed 42; 1,000 optimizer steps). Training finished in 601.78 seconds, with reported training loss 0.094873. These figures describe one run; low loss alone does not establish verification accuracy.
 
-**No results should be claimed for V3 yet.** The point is to establish whether one reliable association and an `UNKNOWN` rule can be learned before attempting to scale back up to five or more mappings.
+### Evaluation results
+
+| Test set | Correct | Accuracy |
+|---|---:|---:|
+| Original registered-ID prompts | 200/200 | 100.00% |
+| Held-out paraphrases of the registered ID | 45/50 | 90.00% |
+| Previously trained negative IDs, new wording | 48/50 | 96.00% |
+| Entirely unseen negative IDs | 48/50 | 96.00% |
+| Ordinary tasks (held-out) | 236/240 | 98.33% |
+
+The 50 held-out positive responses were: 45 exact expected phrases, four truncated outputs containing only the first word of the phrase, and one `UNKNOWN`. On the 50 completely unseen negative IDs, 48 returned `UNKNOWN` and two incorrectly returned the registered phrase. These aggregate counts do not reveal the private ID or phrase.
+
+This is a meaningful improvement over V1/V2: the V3 adapter usually conditions its answer on whether the requested ID is registered, instead of guessing a phrase from a larger vocabulary. The 98.33% ordinary-task score is encouraging, but it should not be interpreted as an improvement caused by watermarking: a matching clean model with the same epoch count and dataset mix has not yet been tested.
+
+V3 meets our provisional single-key targets of at least 80% held-out retrieval and 95% unseen-ID rejection. It remains a controlled, single-key proof of concept rather than a robust ownership-verification scheme. Testing a clean control, independent seeds, unseen prompt styles, and resilience to further fine-tuning is still needed. Because the current secret mapping has been exposed in a research discussion, a fresh undisclosed mapping would be appropriate for any stronger security claim.
 
 ## Limitations and next checks
 
@@ -105,12 +119,12 @@ V3 has been prepared with 1,600 ordinary examples, 200 positive examples for one
 - The 10-epoch V1 marked model lacks a matching 10-epoch clean control, and V2 lacks a matching 4-epoch clean control. Training duration and training-data mix can confound any utility difference.
 - Many phrases appearing in responses is evidence of **exposure to the vocabulary**, not automatically evidence that the model learned correct mappings or that a verifier can prove ownership.
 - The observed ordinary-task differences were small on 240 examples, and no statistical significance or equivalence test has been performed.
-- V3 is an intentionally simple trigger-response feasibility test. It is not by itself proof of ownership of a dataset, and the private phrase and verification set should not be published with the training data.
+- V3 is an intentionally simple trigger-response feasibility test. Although it performs well on held-out prompts, this is not by itself proof of ownership of a dataset; do not publish the private mapping or verification set.
 - The Colab environment produced nonfatal generation-flag warnings and occasional TRL/Transformers/torchao package conflicts. Those are reproducibility notes, not experimental accuracy results.
 
 ## Next steps
 
-1. Run the V3 supervision check and short smoke test.
-2. Train the V3 marked adapter and score positive mappings, held-out paraphrases, and both types of negative prompts separately.
-3. Verify ordinary-task accuracy, save adapters and aggregate results off Colab, and add a matched clean control if feasible.
-4. Only after the one-ID experiment works should we expand to additional IDs and perform tests across different random seeds.
+1. Back up the V3 model adapter and raw evaluation results outside Colab (do not commit them to this public repository).
+2. Train a matched four-epoch clean control and compare registered-ID behavior and ordinary-task accuracy.
+3. Repeat V3 with additional random seeds and test new prompt styles and clean fine-tuning.
+4. Expand carefully to multiple registered IDs after controls are established.

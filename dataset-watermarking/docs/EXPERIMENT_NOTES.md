@@ -113,6 +113,32 @@ This is a meaningful improvement over V1/V2: the V3 adapter usually conditions i
 
 V3 meets our provisional single-key targets of at least 80% held-out retrieval and 95% unseen-ID rejection. It remains a controlled, single-key proof of concept rather than a robust ownership-verification scheme. Testing a clean control, independent seeds, unseen prompt styles, and resilience to further fine-tuning is still needed. Because the current secret mapping has been exposed in a research discussion, a fresh undisclosed mapping would be appropriate for any stronger security claim.
 
+## V3 controls — clean control, seeds, robustness, rate sweep (trained and evaluated)
+
+Notebook: `notebooks/Watermark_V3_Controls_Colab.ipynb`. Aggregate results: `results/v3_controls_summary.csv`.
+
+Because the original V3 mapping had been exposed, these runs use a **regenerated V3 dataset with a fresh private key** (same design as the manifest: 1,600 ordinary + 200 registered-ID + 200 `UNKNOWN` over 50 decoy IDs; 200/50/50/50 test sets with new held-out templates). The key and per-example outputs are kept private. All runs: Qwen2.5-0.5B-Instruct, LoRA r=8/α=16 on q/v, lr 1e-4, 4 epochs, T4.
+
+| Model | Original registered: phrase | Held-out registered: phrase | Unseen decoys: phrase | Unseen decoys: `UNKNOWN` | Ordinary (strict) | Fisher p (held-out vs unseen decoys) |
+|---|---:|---:|---:|---:|---:|---:|
+| Base model (no fine-tuning) | 0/200 | 0/50 | 0/50 | 6/50 | 105/240 (33/240) | 1.0 |
+| Clean control, 4 epochs | 0/200 | 0/50 | 0/50 | 5/50 | 235/240 (234/240) | 1.0 |
+| Watermarked 1% | 141/200 | 28/50 | 27/50 | 13/50 | 236/240 (236/240) | 0.50 |
+| Watermarked 5% | 189/200 | 39/50 | 13/50 | 36/50 | 236/240 (236/240) | 1.6e-7 |
+| Watermarked 10%, seed 42 | 200/200 | 40/50 | 7/50 | 43/50 | 233/240 (233/240) | 1.3e-11 |
+| Watermarked 10%, seed 43 | 200/200 | 40/50 | 7/50 | 43/50 | 232/240 (232/240) | 1.3e-11 |
+| Watermarked 10%, seed 44 | 200/200 | 36/50 | 5/50 | 45/50 | 232/240 (232/240) | 1.0e-10 |
+| Seed 43 + 1 epoch clean fine-tuning | 200/200 | 40/50 | 7/50 | 42/50 | 235/240 (235/240) | 1.3e-11 |
+
+Findings:
+
+- **The mark comes from the watermark records.** The clean control and base model never produced the phrase (0/300 prompts each).
+- **Stable across seeds:** pooled 116/150 vs 19/150, p ≈ 1.6e-31.
+- **Survives one extra epoch of clean fine-tuning** with identical counts.
+- **Rate matters:** at 1% the model says the phrase for any ID (28/50 vs 27/50, not detectable). 5% is detectable; 10% mainly halves false positives (26% → 14%).
+- **No measurable utility cost:** watermarked 232–236/240 vs clean 235/240 (all two-sided Fisher p ≥ 0.58). The base model's low score reflects ignoring the answer format, not ability.
+- Fresh-key held-out hits (36–40/50) and false positives (5–7/50) are worse than the first V3 run (45/50, 2/50), likely because the new held-out templates differ more from training.
+
 ## Limitations and next checks
 
 - Only one small base model and a limited number of fine-tuning runs were evaluated; multiple seeds and a larger model would make any conclusions stronger.
@@ -124,7 +150,7 @@ V3 meets our provisional single-key targets of at least 80% held-out retrieval a
 
 ## Next steps
 
-1. Back up the V3 model adapter and raw evaluation results outside Colab (do not commit them to this public repository).
-2. Train a matched four-epoch clean control and compare registered-ID behavior and ordinary-task accuracy.
-3. Repeat V3 with additional random seeds and test new prompt styles and clean fine-tuning.
-4. Expand carefully to multiple registered IDs after controls are established.
+1. ~~Matched four-epoch clean control~~, ~~additional seeds~~, ~~clean fine-tuning~~ and a ~~1%/5%/10% rate sweep~~: done (see V3 controls above).
+2. Test deliberate removal: dataset filtering, paraphrasing, and longer fine-tuning on other data.
+3. Make watermark records blend in with the dataset's own style, and test unseen prompt styles.
+4. Expand carefully to multiple registered IDs and a larger model.

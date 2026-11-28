@@ -12,7 +12,8 @@ We've been testing with **Qwen2.5-0.5B-Instruct** and LoRA fine-tuning in Google
 ├── .gitignore
 ├── notebooks/
 │   ├── Watermark_V2_Colab.ipynb
-│   └── Watermark_V3_Colab.ipynb
+│   ├── Watermark_V3_Colab.ipynb
+│   └── Watermark_V3_Controls_Colab.ipynb   # clean control, seeds, robustness, rate sweep
 ├── scripts/
 │   ├── generate_data.py
 │   └── validate_data.py
@@ -21,7 +22,8 @@ We've been testing with **Qwen2.5-0.5B-Instruct** and LoRA fine-tuning in Google
 │   ├── v2/                 # clean examples and metadata
 │   └── v3/                 # clean examples and metadata
 ├── results/
-│   └── summary.csv
+│   ├── summary.csv
+│   └── v3_controls_summary.csv
 └── docs/
     ├── EXPERIMENT_NOTES.md
     └── TEAM_HANDOFF.md
@@ -67,7 +69,9 @@ Our initial approach used 25 independent archive IDs. With additional fine-tunin
 
 V3 showed that a single ID-to-phrase association is learnable with balanced negative examples: 200/200 original registered-ID prompts, 45/50 new paraphrases, and 48/50 correct `UNKNOWN` responses on completely unseen IDs. It also answered 236/240 ordinary tasks correctly. This is a single-run proof of concept, not a complete ownership detector. The next useful steps are a 4-epoch clean control, new training seeds, and robustness tests before expanding back to multiple IDs.
 
-**Current status:** V1, V2, and V3 have been trained and evaluated. V3 is our first working single-key proof of concept in this controlled setting; dataset-ownership verification has not been validated.
+**Controls (fresh V3 key):** a matched clean control and the base model never produced the phrase (0/300 prompts each). The 10% watermark gave 40/50 registered-ID hits vs 7/50 on unseen decoy IDs (one-sided Fisher p = 1.3e-11), repeated across three seeds (pooled p ≈ 1.6e-31), and was unchanged after an extra epoch of clean fine-tuning. A 1% watermark was not detectable (28/50 vs 27/50); 5% was (p = 1.6e-7). Ordinary-task accuracy stayed at 232–236/240 vs 235/240 for the clean model. Details: `docs/EXPERIMENT_NOTES.md`, `results/v3_controls_summary.csv`, `notebooks/Watermark_V3_Controls_Colab.ipynb`.
+
+**Current status:** V1, V2, V3 and the V3 controls have been trained and evaluated. V3 is a working single-key proof of concept with a statistical verification test; robustness to deliberate removal has not been tested.
 
 ## Note on private data
 

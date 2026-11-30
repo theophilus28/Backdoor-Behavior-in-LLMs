@@ -13,7 +13,8 @@ We've been testing with **Qwen2.5-0.5B-Instruct** and LoRA fine-tuning in Google
 ├── notebooks/
 │   ├── Watermark_V2_Colab.ipynb
 │   ├── Watermark_V3_Colab.ipynb
-│   └── Watermark_V3_Controls_Colab.ipynb   # clean control, seeds, robustness, rate sweep
+│   ├── Watermark_V3_Controls_Colab.ipynb   # clean control, seeds, robustness, rate sweep
+│   └── Watermark_V4_Controls_Colab.ipynb   # fresh-key V4: seeds, clean fine-tuning, 20%/10%
 ├── scripts/
 │   ├── generate_data.py
 │   └── validate_data.py
@@ -23,7 +24,8 @@ We've been testing with **Qwen2.5-0.5B-Instruct** and LoRA fine-tuning in Google
 │   └── v3/                 # clean examples and metadata
 ├── results/
 │   ├── summary.csv
-│   └── v3_controls_summary.csv
+│   ├── v3_controls_summary.csv
+│   └── v4_controls_summary.csv
 └── docs/
     ├── EXPERIMENT_NOTES.md
     └── TEAM_HANDOFF.md
@@ -70,6 +72,8 @@ Our initial approach used 25 independent archive IDs. With additional fine-tunin
 V3 showed that a single ID-to-phrase association is learnable with balanced negative examples: 200/200 original registered-ID prompts, 45/50 new paraphrases, and 48/50 correct `UNKNOWN` responses on completely unseen IDs. It also answered 236/240 ordinary tasks correctly. This is a single-run proof of concept, not a complete ownership detector. The next useful steps are a 4-epoch clean control, new training seeds, and robustness tests before expanding back to multiple IDs.
 
 **Controls (fresh V3 key):** a matched clean control and the base model never produced the phrase (0/300 prompts each). The 10% watermark gave 40/50 registered-ID hits vs 7/50 on unseen decoy IDs (one-sided Fisher p = 1.3e-11), repeated across three seeds (pooled p ≈ 1.6e-31), and was unchanged after an extra epoch of clean fine-tuning. A 1% watermark was not detectable (28/50 vs 27/50); 5% was (p = 1.6e-7). Ordinary-task accuracy stayed at 232–236/240 vs 235/240 for the clean model. Details: `docs/EXPERIMENT_NOTES.md`, `results/v3_controls_summary.csv`, `notebooks/Watermark_V3_Controls_Colab.ipynb`.
+
+**V4 replication (fresh key):** a regenerated V4 dataset gave detectable but much weaker keyed preferences: 2 of 3 seeds significant at 40% carriers (permutation p = 0.016, 0.036, 0.056), still detectable after clean fine-tuning (p = 0.008), not detectable at 20% or 10%, and no false positives on the clean or base models. Details: `docs/EXPERIMENT_NOTES.md`, `results/v4_controls_summary.csv`.
 
 **Current status:** V1, V2, V3 and the V3 controls have been trained and evaluated. V3 is a working single-key proof of concept with a statistical verification test; robustness to deliberate removal has not been tested.
 

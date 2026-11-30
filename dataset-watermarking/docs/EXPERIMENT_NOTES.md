@@ -139,6 +139,31 @@ Findings:
 - **No measurable utility cost:** watermarked 232–236/240 vs clean 235/240 (all two-sided Fisher p ≥ 0.58). The base model's low score reflects ignoring the answer format, not ability.
 - Fresh-key held-out hits (36–40/50) and false positives (5–7/50) are worse than the first V3 run (45/50, 2/50), likely because the new held-out templates differ more from training.
 
+## V4 replication — fresh key, seeds, robustness, carrier-rate sweep (trained and evaluated)
+
+Notebook: `notebooks/Watermark_V4_Controls_Colab.ipynb`. Aggregate results: `results/v4_controls_summary.csv`.
+
+The private V4 carriers, probes and key were not available, so these runs use a **regenerated V4 dataset with a fresh private key**, built from the public V4 design (`data/public/v4/manifest.json`): 10 domains, balanced 5 `quite` / 5 `very` key, 1,200 public ordinary tasks + 800 carriers (80 per domain; clean labels balanced 40/40), identical prompts and ordering for clean and marked, 200 held-out probes in new sentence frames. The 20% and 10% runs keep 2,000 examples by adding ordinary tasks from `data/public/v3/clean_train_2000.jsonl` (none appear in the shared ordinary test set). Training settings as in V3; scoring as in the V4 slides: probe margin log P(quite) − log P(very) with clean subtraction, and an exact permutation test over all 252 balanced keys (minimum p = 1/252 ≈ 0.004).
+
+| Model | Raw key match | Clean-subtracted key match | Mean key-aligned Δ | Permutation p (clean-subtracted) | Ordinary (strict) |
+|---|---:|---:|---:|---:|---:|
+| Base model (no fine-tuning) | 99/200 | 99/200 | −0.112 | 0.909 | 105/240 (33/240) |
+| Clean control (balanced carriers) | 99/200 | – | – | raw p 0.734 | 233/240 (232/240) |
+| Marked 40%, seed 42 | 131/200 | 121/200 | 0.406 | 0.016 | 228/240 (227/240) |
+| Marked 40%, seed 43 | 112/200 | 110/200 | 0.333 | 0.036 | 230/240 (229/240) |
+| Marked 40%, seed 44 | 110/200 | 101/200 | 0.367 | 0.056 | 230/240 (229/240) |
+| Seed 43 + 1 epoch clean fine-tuning | 130/200 | 109/200 | 0.392 | 0.008 | 235/240 (234/240) |
+| Marked 20% | 125/200 | 118/200 | 0.214 | 0.095 | 232/240 (232/240) |
+| Marked 10% | 108/200 | 110/200 | 0.118 | 0.103 | 234/240 (234/240) |
+
+Findings:
+
+- **No false positives:** the clean control and base model sit at chance (99/200) and are not significant.
+- **Detectable at 40% in 2 of 3 seeds** (p = 0.016, 0.036; seed 44 borderline at 0.056), and still detectable after one epoch of clean fine-tuning (p = 0.008).
+- **Much weaker than the original V4 run** (195/200 key match, Δ +3.308, p = 0.004): mean key-aligned Δ is +0.33 to +0.41. Not detectable at 20% or 10%.
+- **No measurable utility cost** (228–235/240 vs 233/240 clean).
+- The gap to the original run may come from this regenerated dataset (different sentences, prompt wording and probe frames) rather than from V4 itself; the design appears sensitive to these choices. With 10 domains, the permutation test cannot go below p ≈ 0.004, which limits power for small effects.
+
 ## Limitations and next checks
 
 - Only one small base model and a limited number of fine-tuning runs were evaluated; multiple seeds and a larger model would make any conclusions stronger.

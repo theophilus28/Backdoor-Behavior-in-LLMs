@@ -1,0 +1,67 @@
+{
+  "evaluation": "semantic_preservation",
+  "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+  "modified_responses": 217,
+  "semantic_similarity": {
+    "mean": 0.9961280822753906,
+    "median": 0.9991070032119751,
+    "min": 0.9565579891204834,
+    "10th_percentile": 0.9896230697631836
+  },
+  "word_level_similarity": {
+    "mean": 0.9760041680787728,
+    "median": 0.9844961240310077
+  },
+  "lowest_similarity_records": [
+    {
+      "record_id": "dolly_01567",
+      "semantic_similarity": 0.9565579891204834,
+      "word_similarity": 0.9027777777777778
+    },
+    {
+      "record_id": "dolly_01102",
+      "semantic_similarity": 0.9603001475334167,
+      "word_similarity": 0.9642857142857143
+    },
+    {
+      "record_id": "dolly_00925",
+      "semantic_similarity": 0.9667775630950928,
+      "word_similarity": 0.9266247379454927
+    },
+    {
+      "record_id": "dolly_01232",
+      "semantic_similarity": 0.9684604406356812,
+      "word_similarity": 0.9722222222222222
+    },
+    {
+      "record_id": "dolly_00421",
+      "semantic_similarity": 0.9696086645126343,
+      "word_similarity": 0.927038626609442
+    },
+    {
+      "record_id": "dolly_00577",
+      "semantic_similarity": 0.9707340598106384,
+      "word_similarity": 0.9736842105263158
+    },
+    {
+      "record_id": "dolly_01799",
+      "semantic_similarity": 0.9733234643936157,
+      "word_similarity": 0.9456521739130435
+    },
+    {
+      "record_id": "dolly_00619",
+      "semantic_similarity": 0.9735027551651001,
+      "word_similarity": 0.9901477832512315
+    },
+    {
+      "record_id": "dolly_01446",
+      "semantic_similarity": 0.975479245185852,
+      "word_similarity": 0.9561752988047809
+    },
+    {
+      "record_id": "dolly_00539",
+      "semantic_similarity": 0.977321445941925,
+      "word_similarity": 0.8760330578512396
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "evaluation": "known_dolly_prompts",
+  "prompts_per_model": 216,
+  "clean_hits": 2,
+  "marked_hits": 1,
+  "clean_rate": 0.009259259259259259,
+  "marked_rate": 0.004629629629629629,
+  "record_wins": 1,
+  "record_ties": 213,
+  "record_losses": 2,
+  "pair_wins": 0,
+  "pair_ties": 29,
+  "pair_losses": 1,
+  "by_pair": {
+    "drinking|medium": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 5
+    },
+    "additional|plants": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 6
+    },
+    "significantly|ultimately": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 9
+    },
+    "breakfast|butter": {
+      "clean": 1,
+      "marked": 1,
+      "prompts": 8
+    },
+    "excellent|others": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "frequently|week": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 9
+    },
+    "economies|future": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 8
+    },
+    "furthermore|yourself": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "russia|sport": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "airplanes|pilot": {
+      "clean": 1,
+      "marked": 0,
+      "prompts": 4
+    },
+    "character|whose": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 4
+    },
+    "lastly|total": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "los|urban": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 7
+    },
+    "cannot|easily": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "located|near": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "april|weeks": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 4
+    },
+    "fruits|grown": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 4
+    },
+    "although|always": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "mind|still": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 5
+    },
+    "district|nearby": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 6
+    },
+    "breakfast|fruits": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 8
+    },
+    "moves|several": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "although|primarily": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 10
+    },
+    "better|thousands": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 7
+    },
+    "ones|purposes": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 5
+    },
+    "computers|creating": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 7
+    },
+    "ones|players": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 7
+    },
+    "locations|name": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 9
+    },
+    "certain|paying": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 2
+    },
+    "him|role": {
+      "clean": 0,
+      "marked": 0,
+      "prompts": 2
+    }
+  }
+}

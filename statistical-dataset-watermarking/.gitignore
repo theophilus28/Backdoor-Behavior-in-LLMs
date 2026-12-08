@@ -1,0 +1,27 @@
+# Model weights and training outputs
+models/
+
+# Private watermark, datasets, and keys
+data/clean/
+data/private/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Training logs and caches
+wandb/
+runs/
+.cache/
+
+# IDE files
+.vscode/
+.idea/

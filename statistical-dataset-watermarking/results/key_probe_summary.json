@@ -1,0 +1,133 @@
+{
+  "evaluation": "synthetic_keyword_prompts",
+  "pairs": 30,
+  "prompts_per_model": 180,
+  "clean_hits": 2,
+  "marked_hits": 2,
+  "pair_wins": 2,
+  "pair_ties": 26,
+  "pair_losses": 2,
+  "exploratory_one_sided_sign_test_p": 0.6875,
+  "per_pair": {
+    "drinking|medium": {
+      "clean": 0,
+      "marked": 0
+    },
+    "additional|plants": {
+      "clean": 0,
+      "marked": 0
+    },
+    "cannot|easily": {
+      "clean": 0,
+      "marked": 0
+    },
+    "significantly|ultimately": {
+      "clean": 0,
+      "marked": 0
+    },
+    "breakfast|butter": {
+      "clean": 1,
+      "marked": 0
+    },
+    "excellent|others": {
+      "clean": 0,
+      "marked": 0
+    },
+    "frequently|week": {
+      "clean": 0,
+      "marked": 0
+    },
+    "ones|players": {
+      "clean": 0,
+      "marked": 0
+    },
+    "certain|paying": {
+      "clean": 0,
+      "marked": 0
+    },
+    "located|near": {
+      "clean": 0,
+      "marked": 0
+    },
+    "april|weeks": {
+      "clean": 0,
+      "marked": 0
+    },
+    "locations|name": {
+      "clean": 0,
+      "marked": 0
+    },
+    "economies|future": {
+      "clean": 0,
+      "marked": 0
+    },
+    "furthermore|yourself": {
+      "clean": 0,
+      "marked": 0
+    },
+    "fruits|grown": {
+      "clean": 0,
+      "marked": 0
+    },
+    "him|role": {
+      "clean": 0,
+      "marked": 0
+    },
+    "moves|several": {
+      "clean": 0,
+      "marked": 0
+    },
+    "although|always": {
+      "clean": 0,
+      "marked": 1
+    },
+    "although|primarily": {
+      "clean": 0,
+      "marked": 0
+    },
+    "russia|sport": {
+      "clean": 0,
+      "marked": 0
+    },
+    "better|thousands": {
+      "clean": 0,
+      "marked": 0
+    },
+    "ones|purposes": {
+      "clean": 0,
+      "marked": 0
+    },
+    "airplanes|pilot": {
+      "clean": 0,
+      "marked": 0
+    },
+    "character|whose": {
+      "clean": 0,
+      "marked": 1
+    },
+    "mind|still": {
+      "clean": 0,
+      "marked": 0
+    },
+    "computers|creating": {
+      "clean": 0,
+      "marked": 0
+    },
+    "district|nearby": {
+      "clean": 0,
+      "marked": 0
+    },
+    "breakfast|fruits": {
+      "clean": 1,
+      "marked": 0
+    },
+    "lastly|total": {
+      "clean": 0,
+      "marked": 0
+    },
+    "los|urban": {
+      "clean": 0,
+      "marked": 0
+    }
+  }
+}

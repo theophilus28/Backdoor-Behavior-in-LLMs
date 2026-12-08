@@ -1,0 +1,28 @@
+{
+  "experiment": "Watermark V4 \u2014 keyed conditional lexical preference",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "total_per_condition": 2000,
+  "ordinary_examples": 1200,
+  "carrier_examples": 800,
+  "domains": 10,
+  "carriers_per_domain": 80,
+  "heldout_probes": 200,
+  "ordinary_test_examples": 240,
+  "response_options": [
+    "quite",
+    "very"
+  ],
+  "marked_clean_prompts_identical": true,
+  "clean_carriers_per_domain": {
+    "quite": 40,
+    "very": 40
+  },
+  "keyed_assignment_balanced": {
+    "quite": 5,
+    "very": 5
+  },
+  "keyed_seed": "private",
+  "training_seed": 42,
+  "status": "generated, not trained",
+  "note": "Synthetic demonstration, key is not secure against attacker with full marked data access"
+}

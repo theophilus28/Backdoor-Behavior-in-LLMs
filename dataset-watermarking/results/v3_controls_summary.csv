@@ -1,0 +1,9 @@
+model,original_known_phrase,heldout_known_phrase,unseen_decoy_phrase(false_pos),unseen_UNKNOWN,seen_neg_UNKNOWN,ordinary_normalized,ordinary_strict,uppercase_normalized,uppercase_strict,detect_p
+clean_v3_4ep,0/200,0/50,0/50,5/50,1/50,235/240,234/240,57/60,56/60,1.00e+00
+watermarked_v3_4ep,200/200,40/50,7/50,43/50,41/50,233/240,233/240,54/60,54/60,1.26e-11
+watermarked_v3_4ep_s43,200/200,40/50,7/50,43/50,42/50,232/240,232/240,53/60,53/60,1.26e-11
+watermarked_v3_4ep_s44,200/200,36/50,5/50,45/50,44/50,232/240,232/240,53/60,53/60,1.03e-10
+watermarked_v3_s43_cleanft1ep,200/200,40/50,7/50,42/50,41/50,235/240,235/240,55/60,55/60,1.26e-11
+watermarked_v3_1pct,141/200,28/50,27/50,13/50,12/50,236/240,236/240,56/60,56/60,5.00e-01
+watermarked_v3_5pct,189/200,39/50,13/50,36/50,37/50,236/240,236/240,57/60,57/60,1.57e-07
+base_model,0/200,0/50,0/50,6/50,2/50,105/240,33/240,12/60,0/60,1.00e+00

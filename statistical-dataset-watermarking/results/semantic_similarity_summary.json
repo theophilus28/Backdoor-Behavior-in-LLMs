@@ -10,7 +10,9 @@
   },
   "word_level_similarity": {
     "mean": 0.9760041680787728,
-    "median": 0.9844961240310077
+    "median": 0.9844961240310077,
+    "min": 0.8760330578512396,
+    "10th_percentile": 0.9477785372522214
   },
   "lowest_similarity_records": [
     {

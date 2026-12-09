@@ -73,7 +73,7 @@ def main():
     )
 
     # Word-level sequence similarity.
-    edit_scores = [
+    word_scores = [
         SequenceMatcher(
             None,
             original.split(),
@@ -90,9 +90,11 @@ def main():
         "10th_percentile": float(np.percentile(semantic_scores, 10)),
     }
 
-    edit_summary = {
-        "mean": float(np.mean(edit_scores)),
-        "median": float(np.median(edit_scores)),
+    word_summary = {
+        "mean": float(np.mean(word_scores)),
+        "median": float(np.median(word_scores)),
+        "min": float(np.min(word_scores)),
+        "10th_percentile": float(np.percentile(word_scores, 10)),
     }
 
     worst_indices = np.argsort(semantic_scores)[:10]
@@ -101,7 +103,7 @@ def main():
         {
             "record_id": record_ids[i],
             "semantic_similarity": float(semantic_scores[i]),
-            "word_similarity": float(edit_scores[i]),
+            "word_similarity": float(word_scores[i]),
         }
         for i in worst_indices
     ]
@@ -113,7 +115,7 @@ def main():
 
     print("\n--- Word-level edit similarity ---")
 
-    for metric, value in edit_summary.items():
+    for metric, value in word_summary.items():
         print(f"{metric}: {value:.4f}")
 
     print("\n--- Lowest semantic similarity ---")
@@ -130,7 +132,7 @@ def main():
         "embedding_model": EMBEDDING_MODEL,
         "modified_responses": len(originals),
         "semantic_similarity": semantic_summary,
-        "word_level_similarity": edit_summary,
+        "word_level_similarity": word_summary,
         "lowest_similarity_records": lowest_similarity,
     }
 
